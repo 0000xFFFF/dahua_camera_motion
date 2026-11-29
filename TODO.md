@@ -1,6 +1,5 @@
-- info + minimap with is broken with uframe
-- add more strict compile flags and fix all the issues
+- fix: info + minimap is broken when we switched to uframe
+- need to add web api endpoint feature
 - SOC motion detector
-- cleanup code to folders
+    - cleanup code to folders
 - add preview.gif
-- add web endpoint to watch output use mongoose
