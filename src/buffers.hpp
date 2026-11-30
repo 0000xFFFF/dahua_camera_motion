@@ -73,12 +73,12 @@ class DoubleBufferMat {
 };
 
 class DoubleBufferVec {
-private:
+  private:
     std::vector<int> buffers[2];
     int activeBuffer = 0;
     mutable std::mutex mutex;
 
-public:
+  public:
     DoubleBufferVec() = default;
 
     explicit DoubleBufferVec(const std::vector<int>& initialData)
@@ -103,6 +103,27 @@ public:
         std::lock_guard<std::mutex> lock(mutex);
 
         return buffers[activeBuffer];
+    }
+
+    void move_to_front(int value)
+    {
+        std::lock_guard<std::mutex> lock(mutex);
+
+        const auto& current = buffers[activeBuffer];
+
+        std::vector<int> next;
+        next.reserve(current.size());
+        next.push_back(value);
+
+        for (int item : current) {
+            if (item != value) {
+                next.push_back(item);
+            }
+        }
+
+        int writeIndex = 1 - activeBuffer;
+        buffers[writeIndex] = std::move(next);
+        activeBuffer = writeIndex;
     }
 };
 

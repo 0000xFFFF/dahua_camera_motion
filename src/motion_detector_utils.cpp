@@ -56,18 +56,7 @@ void MotionDetector::change_channel(int ch)
 
 void MotionDetector::move_to_front(int ch)
 {
-    auto vec = m_king_chain.get();
-    std::vector<int> new_vec(vec.size());
-
-    int x = 0;
-    new_vec[x++] = ch;
-    for (size_t i = 0; i < vec.size(); i++) {
-        int value = vec[i];
-        if (value != ch) {
-            new_vec[x++] = value;
-        }
-    }
-    m_king_chain.update(new_vec);
+    m_king_chain.move_to_front(ch);
 }
 
 void MotionDetector::do_tour_logic()
