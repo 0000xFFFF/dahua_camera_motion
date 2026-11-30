@@ -1,49 +1,5 @@
 [
   {
-    "file": "src/args.cpp",
-    "arguments": [
-      "/usr/bin/clang++",
-      "-O2",
-      "-Wall",
-      "-Wextra",
-      "-march=native",
-      "-I/usr/include/opencv5",
-      "-I/usr/include/SDL2",
-      "-D_GNU_SOURCE=1",
-      "-D_REENTRANT",
-      "-MMD",
-      "-MP",
-      "-c",
-      "src/args.cpp",
-      "-o",
-      "build/release/args.o"
-    ],
-    "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "build/release/args.o"
-  },
-  {
-    "file": "src/frame_reader.cpp",
-    "arguments": [
-      "/usr/bin/clang++",
-      "-O2",
-      "-Wall",
-      "-Wextra",
-      "-march=native",
-      "-I/usr/include/opencv5",
-      "-I/usr/include/SDL2",
-      "-D_GNU_SOURCE=1",
-      "-D_REENTRANT",
-      "-MMD",
-      "-MP",
-      "-c",
-      "src/frame_reader.cpp",
-      "-o",
-      "build/release/frame_reader.o"
-    ],
-    "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "build/release/frame_reader.o"
-  },
-  {
     "file": "src/main.cpp",
     "arguments": [
       "/usr/bin/clang++",
@@ -176,28 +132,6 @@
     "output": "build/release/motion_detector_motion.o"
   },
   {
-    "file": "src/motion_detector_params.cpp",
-    "arguments": [
-      "/usr/bin/clang++",
-      "-O2",
-      "-Wall",
-      "-Wextra",
-      "-march=native",
-      "-I/usr/include/opencv5",
-      "-I/usr/include/SDL2",
-      "-D_GNU_SOURCE=1",
-      "-D_REENTRANT",
-      "-MMD",
-      "-MP",
-      "-c",
-      "src/motion_detector_params.cpp",
-      "-o",
-      "build/release/motion_detector_params.o"
-    ],
-    "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "build/release/motion_detector_params.o"
-  },
-  {
     "file": "src/motion_detector_utils.cpp",
     "arguments": [
       "/usr/bin/clang++",
@@ -240,49 +174,5 @@
     ],
     "directory": "/home/user/.vip/mytools/dahua_camera_motion",
     "output": "build/release/signal.o"
-  },
-  {
-    "file": "src/sound.cpp",
-    "arguments": [
-      "/usr/bin/clang++",
-      "-O2",
-      "-Wall",
-      "-Wextra",
-      "-march=native",
-      "-I/usr/include/opencv5",
-      "-I/usr/include/SDL2",
-      "-D_GNU_SOURCE=1",
-      "-D_REENTRANT",
-      "-MMD",
-      "-MP",
-      "-c",
-      "src/sound.cpp",
-      "-o",
-      "build/release/sound.o"
-    ],
-    "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "build/release/sound.o"
-  },
-  {
-    "file": "src/utils.cpp",
-    "arguments": [
-      "/usr/bin/clang++",
-      "-O2",
-      "-Wall",
-      "-Wextra",
-      "-march=native",
-      "-I/usr/include/opencv5",
-      "-I/usr/include/SDL2",
-      "-D_GNU_SOURCE=1",
-      "-D_REENTRANT",
-      "-MMD",
-      "-MP",
-      "-c",
-      "src/utils.cpp",
-      "-o",
-      "build/release/utils.o"
-    ],
-    "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "build/release/utils.o"
   }
 ]
