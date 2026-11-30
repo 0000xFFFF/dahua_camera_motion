@@ -271,5 +271,6 @@ void MotionDetector::detect_largest_motion_area_set_channel()
         }
     }
 
+    frame_cpu.release();
     m_frame_detection_dbuff.update(m_frame_detection);
 }
