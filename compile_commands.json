@@ -3,6 +3,7 @@
     "file": "src/args.cpp",
     "arguments": [
       "/usr/bin/clang++",
+      "-O2",
       "-Wall",
       "-Wextra",
       "-march=native",
@@ -10,17 +11,21 @@
       "-I/usr/include/SDL2",
       "-D_GNU_SOURCE=1",
       "-D_REENTRANT",
+      "-MMD",
+      "-MP",
+      "-c",
       "src/args.cpp",
       "-o",
-      "dcm_master"
+      "build/release/args.o"
     ],
     "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "dcm_master"
+    "output": "build/release/args.o"
   },
   {
     "file": "src/frame_reader.cpp",
     "arguments": [
       "/usr/bin/clang++",
+      "-O2",
       "-Wall",
       "-Wextra",
       "-march=native",
@@ -28,17 +33,21 @@
       "-I/usr/include/SDL2",
       "-D_GNU_SOURCE=1",
       "-D_REENTRANT",
+      "-MMD",
+      "-MP",
+      "-c",
       "src/frame_reader.cpp",
       "-o",
-      "dcm_master"
+      "build/release/frame_reader.o"
     ],
     "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "dcm_master"
+    "output": "build/release/frame_reader.o"
   },
   {
     "file": "src/main.cpp",
     "arguments": [
       "/usr/bin/clang++",
+      "-O2",
       "-Wall",
       "-Wextra",
       "-march=native",
@@ -46,17 +55,21 @@
       "-I/usr/include/SDL2",
       "-D_GNU_SOURCE=1",
       "-D_REENTRANT",
+      "-MMD",
+      "-MP",
+      "-c",
       "src/main.cpp",
       "-o",
-      "dcm_master"
+      "build/release/main.o"
     ],
     "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "dcm_master"
+    "output": "build/release/main.o"
   },
   {
     "file": "src/motion_detector.cpp",
     "arguments": [
       "/usr/bin/clang++",
+      "-O2",
       "-Wall",
       "-Wextra",
       "-march=native",
@@ -64,17 +77,21 @@
       "-I/usr/include/SDL2",
       "-D_GNU_SOURCE=1",
       "-D_REENTRANT",
+      "-MMD",
+      "-MP",
+      "-c",
       "src/motion_detector.cpp",
       "-o",
-      "dcm_master"
+      "build/release/motion_detector.o"
     ],
     "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "dcm_master"
+    "output": "build/release/motion_detector.o"
   },
   {
     "file": "src/motion_detector_draw_loop.cpp",
     "arguments": [
       "/usr/bin/clang++",
+      "-O2",
       "-Wall",
       "-Wextra",
       "-march=native",
@@ -82,17 +99,21 @@
       "-I/usr/include/SDL2",
       "-D_GNU_SOURCE=1",
       "-D_REENTRANT",
+      "-MMD",
+      "-MP",
+      "-c",
       "src/motion_detector_draw_loop.cpp",
       "-o",
-      "dcm_master"
+      "build/release/motion_detector_draw_loop.o"
     ],
     "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "dcm_master"
+    "output": "build/release/motion_detector_draw_loop.o"
   },
   {
     "file": "src/motion_detector_draw_paint_info.cpp",
     "arguments": [
       "/usr/bin/clang++",
+      "-O2",
       "-Wall",
       "-Wextra",
       "-march=native",
@@ -100,17 +121,21 @@
       "-I/usr/include/SDL2",
       "-D_GNU_SOURCE=1",
       "-D_REENTRANT",
+      "-MMD",
+      "-MP",
+      "-c",
       "src/motion_detector_draw_paint_info.cpp",
       "-o",
-      "dcm_master"
+      "build/release/motion_detector_draw_paint_info.o"
     ],
     "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "dcm_master"
+    "output": "build/release/motion_detector_draw_paint_info.o"
   },
   {
     "file": "src/motion_detector_draw_paint_main_mat.cpp",
     "arguments": [
       "/usr/bin/clang++",
+      "-O2",
       "-Wall",
       "-Wextra",
       "-march=native",
@@ -118,17 +143,21 @@
       "-I/usr/include/SDL2",
       "-D_GNU_SOURCE=1",
       "-D_REENTRANT",
+      "-MMD",
+      "-MP",
+      "-c",
       "src/motion_detector_draw_paint_main_mat.cpp",
       "-o",
-      "dcm_master"
+      "build/release/motion_detector_draw_paint_main_mat.o"
     ],
     "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "dcm_master"
+    "output": "build/release/motion_detector_draw_paint_main_mat.o"
   },
   {
     "file": "src/motion_detector_motion.cpp",
     "arguments": [
       "/usr/bin/clang++",
+      "-O2",
       "-Wall",
       "-Wextra",
       "-march=native",
@@ -136,17 +165,21 @@
       "-I/usr/include/SDL2",
       "-D_GNU_SOURCE=1",
       "-D_REENTRANT",
+      "-MMD",
+      "-MP",
+      "-c",
       "src/motion_detector_motion.cpp",
       "-o",
-      "dcm_master"
+      "build/release/motion_detector_motion.o"
     ],
     "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "dcm_master"
+    "output": "build/release/motion_detector_motion.o"
   },
   {
     "file": "src/motion_detector_params.cpp",
     "arguments": [
       "/usr/bin/clang++",
+      "-O2",
       "-Wall",
       "-Wextra",
       "-march=native",
@@ -154,17 +187,21 @@
       "-I/usr/include/SDL2",
       "-D_GNU_SOURCE=1",
       "-D_REENTRANT",
+      "-MMD",
+      "-MP",
+      "-c",
       "src/motion_detector_params.cpp",
       "-o",
-      "dcm_master"
+      "build/release/motion_detector_params.o"
     ],
     "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "dcm_master"
+    "output": "build/release/motion_detector_params.o"
   },
   {
     "file": "src/motion_detector_utils.cpp",
     "arguments": [
       "/usr/bin/clang++",
+      "-O2",
       "-Wall",
       "-Wextra",
       "-march=native",
@@ -172,17 +209,21 @@
       "-I/usr/include/SDL2",
       "-D_GNU_SOURCE=1",
       "-D_REENTRANT",
+      "-MMD",
+      "-MP",
+      "-c",
       "src/motion_detector_utils.cpp",
       "-o",
-      "dcm_master"
+      "build/release/motion_detector_utils.o"
     ],
     "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "dcm_master"
+    "output": "build/release/motion_detector_utils.o"
   },
   {
     "file": "src/signal.cpp",
     "arguments": [
       "/usr/bin/clang++",
+      "-O2",
       "-Wall",
       "-Wextra",
       "-march=native",
@@ -190,17 +231,21 @@
       "-I/usr/include/SDL2",
       "-D_GNU_SOURCE=1",
       "-D_REENTRANT",
+      "-MMD",
+      "-MP",
+      "-c",
       "src/signal.cpp",
       "-o",
-      "dcm_master"
+      "build/release/signal.o"
     ],
     "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "dcm_master"
+    "output": "build/release/signal.o"
   },
   {
     "file": "src/sound.cpp",
     "arguments": [
       "/usr/bin/clang++",
+      "-O2",
       "-Wall",
       "-Wextra",
       "-march=native",
@@ -208,17 +253,21 @@
       "-I/usr/include/SDL2",
       "-D_GNU_SOURCE=1",
       "-D_REENTRANT",
+      "-MMD",
+      "-MP",
+      "-c",
       "src/sound.cpp",
       "-o",
-      "dcm_master"
+      "build/release/sound.o"
     ],
     "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "dcm_master"
+    "output": "build/release/sound.o"
   },
   {
     "file": "src/utils.cpp",
     "arguments": [
       "/usr/bin/clang++",
+      "-O2",
       "-Wall",
       "-Wextra",
       "-march=native",
@@ -226,11 +275,14 @@
       "-I/usr/include/SDL2",
       "-D_GNU_SOURCE=1",
       "-D_REENTRANT",
+      "-MMD",
+      "-MP",
+      "-c",
       "src/utils.cpp",
       "-o",
-      "dcm_master"
+      "build/release/utils.o"
     ],
     "directory": "/home/user/.vip/mytools/dahua_camera_motion",
-    "output": "dcm_master"
+    "output": "build/release/utils.o"
   }
 ]
