@@ -76,6 +76,10 @@ void MotionDetector::draw_loop()
                     get.copyTo(m_main_display);
                 }
 
+                if (m_enable_minimap) { draw_paint_info_minimap(); }
+                if (m_enable_info) { draw_paint_info_text(); }
+                if (m_enable_info_line) { draw_paint_info_line(); }
+
                 cv::imshow(DEFAULT_WINDOW_NAME, m_main_display);
 
                 if (m_display_width == 0) { m_display_width = m_main_display.size().width; }
