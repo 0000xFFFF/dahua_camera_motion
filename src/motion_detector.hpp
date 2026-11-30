@@ -1,4 +1,5 @@
 #pragma once
+
 #include <argparse/argparse.hpp>
 #include <atomic>
 #include <condition_variable>
