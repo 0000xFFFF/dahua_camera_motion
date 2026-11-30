@@ -73,31 +73,36 @@ class DoubleBufferMat {
 };
 
 class DoubleBufferVec {
-  private:
+private:
     std::vector<int> buffers[2];
-    std::atomic<int> activeBuffer{0}; // read buffer
+    int activeBuffer = 0;
+    mutable std::mutex mutex;
 
-  public:
-    DoubleBufferVec() {}
-    DoubleBufferVec(std::vector<int> initialData)
+public:
+    DoubleBufferVec() = default;
+
+    explicit DoubleBufferVec(const std::vector<int>& initialData)
     {
         buffers[0] = initialData;
         buffers[1] = initialData;
     }
 
-    // Writer updates the non-active buffer and then swaps
     void update(const std::vector<int>& newData)
     {
-        int writeIndex = 1 - activeBuffer.load(std::memory_order_acquire);
+        std::lock_guard<std::mutex> lock(mutex);
+
+        int writeIndex = 1 - activeBuffer;
+
         buffers[writeIndex] = newData;
-        activeBuffer.store(writeIndex, std::memory_order_release);
+
+        activeBuffer = writeIndex;
     }
 
-    // Reader reads from the active buffer
     std::vector<int> get() const
     {
-        int readIndex = activeBuffer.load(std::memory_order_acquire);
-        return buffers[readIndex]; // Return a copy
+        std::lock_guard<std::mutex> lock(mutex);
+
+        return buffers[activeBuffer];
     }
 };
 
