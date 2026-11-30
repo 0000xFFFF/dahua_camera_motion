@@ -8,7 +8,7 @@ EXEC = dcm_master
 SOURCES = $(wildcard $(SRC_DIR)/*.cpp)
 
 DEBUG_ARGS = -DDEBUG -g -fno-omit-frame-pointer
-RELEASE_ARGS = -Wall -Wextra -s -march=native
+RELEASE_ARGS = -O2 -Wall -Wextra -march=native
 
 CPPFLAGS = $(shell pkg-config --cflags opencv5 sdl2)
 LDLIBS = $(shell pkg-config --libs opencv5 sdl2) \
