@@ -1,33 +1,87 @@
-CC = clang++
-FILES = src/*.cpp
-ARGS = 
+CXX = clang++
+ARGS =
+
+SRC_DIR = src
+BUILD_DIR = build
+EXEC = dcm_master
+
+SOURCES = $(wildcard $(SRC_DIR)/*.cpp)
+
 DEBUG_ARGS = -DDEBUG -g -fno-omit-frame-pointer
 RELEASE_ARGS = -Wall -Wextra -s -march=native
-LIBS = `pkg-config --cflags --libs opencv5 sdl2` -lSDL2_mixer -lavformat -lavcodec -lavutil -lswscale -lavdevice
-EXEC = dcm_master
+
+CPPFLAGS = $(shell pkg-config --cflags opencv5 sdl2)
+LDLIBS = $(shell pkg-config --libs opencv5 sdl2) \
+         -lSDL2_mixer \
+         -lavformat \
+         -lavcodec \
+         -lavutil \
+         -lswscale \
+         -lavdevice
 
 PREFIX = /usr/local
 BINDIR = $(PREFIX)/bin
-LIBDIR = $(PREFIX)/lib
-INCLUDEDIR = $(PREFIX)/include
 
-debug:
-	$(CC) $(ARGS) $(DEBUG_ARGS) $(FILES) $(LIBS) -o $(EXEC)
+.PHONY: all build debug debug_fps bench_cpu release music install uninstall clean
 
-debug_fps:
-	$(CC) $(ARGS) $(DEBUG_ARGS) -DDEBUG_FPS $(FILES) $(LIBS) -o $(EXEC)
+all: build
 
-bench_cpu:
-	$(CC) $(ARGS) $(DEBUG_ARGS) -DDEBUG_CPU $(FILES) $(LIBS) -o $(EXEC)
+build: release
 
+# Debug
+debug: $(BUILD_DIR)/debug/$(EXEC)
+
+$(BUILD_DIR)/debug/$(EXEC): $(SOURCES:$(SRC_DIR)/%.cpp=$(BUILD_DIR)/debug/%.o)
+	$(CXX) $(ARGS) $^ $(LDLIBS) -o $@
+
+$(BUILD_DIR)/debug/%.o: $(SRC_DIR)/%.cpp
+	mkdir -p $(dir $@)
+	$(CXX) $(ARGS) $(DEBUG_ARGS) $(CPPFLAGS) -MMD -MP -c $< -o $@
+
+# Debug FPS
+debug_fps: $(BUILD_DIR)/debug_fps/$(EXEC)
+
+$(BUILD_DIR)/debug_fps/$(EXEC): $(SOURCES:$(SRC_DIR)/%.cpp=$(BUILD_DIR)/debug_fps/%.o)
+	$(CXX) $(ARGS) $^ $(LDLIBS) -o $@
+
+$(BUILD_DIR)/debug_fps/%.o: $(SRC_DIR)/%.cpp
+	mkdir -p $(dir $@)
+	$(CXX) $(ARGS) $(DEBUG_ARGS) -DDEBUG_FPS $(CPPFLAGS) -MMD -MP -c $< -o $@
+
+# CPU benchmark
+bench_cpu: $(BUILD_DIR)/bench_cpu/$(EXEC)
+
+$(BUILD_DIR)/bench_cpu/$(EXEC): $(SOURCES:$(SRC_DIR)/%.cpp=$(BUILD_DIR)/bench_cpu/%.o)
+	$(CXX) $(ARGS) $^ $(LDLIBS) -o $@
+
+$(BUILD_DIR)/bench_cpu/%.o: $(SRC_DIR)/%.cpp
+	mkdir -p $(dir $@)
+	$(CXX) $(ARGS) $(DEBUG_ARGS) -DDEBUG_CPU $(CPPFLAGS) -MMD -MP -c $< -o $@
+
+# Release
+release: $(EXEC)
+
+$(EXEC): $(SOURCES:$(SRC_DIR)/%.cpp=$(BUILD_DIR)/release/%.o)
+	$(CXX) $(ARGS) $^ $(LDLIBS) -o $@
+
+$(BUILD_DIR)/release/%.o: $(SRC_DIR)/%.cpp
+	mkdir -p $(dir $@)
+	$(CXX) $(ARGS) $(RELEASE_ARGS) $(CPPFLAGS) -MMD -MP -c $< -o $@
+
+# Generate embedded sound header
 music:
 	xxd -i sfx/clicky-8-bit-sfx.wav > src/sfx.h
 
-install:
-	install -m 755 $(EXEC) $(BINDIR)
+install: release
+	install -Dm755 $(EXEC) $(BINDIR)/$(EXEC)
 
 uninstall:
-	rm $(BINDIR)/$(EXEC)
+	rm -f $(BINDIR)/$(EXEC)
 
-release:
-	$(CC) $(ARGS) $(RELEASE_ARGS) $(LIBS) $(FILES) -o $(EXEC)
+clean:
+	rm -rf $(BUILD_DIR) $(EXEC)
+
+# Include generated header dependencies
+-include $(wildcard $(BUILD_DIR)/**/*.d)
+-include $(shell find $(BUILD_DIR) -name '*.d' 2>/dev/null)
+
