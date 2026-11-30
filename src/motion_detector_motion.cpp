@@ -257,6 +257,9 @@ void MotionDetector::detect_largest_motion_area_set_channel()
         if (!ap.empty()) {
             for (size_t i = 0; i < ap.size(); i++) {
                 cv::Point p = ap[i];
+
+                if (x < 0 || y < 0 || x >= image.cols || y >= image.rows) { continue; }
+
                 frame_cpu.at<cv::Vec3b>(p.y, p.x) = cv::Vec3b(0, 0, 255); // BGR - use frame_cpu instead of m_frame_detection
 
                 if (!max_contour.empty()) {
