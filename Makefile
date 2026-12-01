@@ -82,6 +82,11 @@ install: release
 uninstall:
 	rm -f $(BINDIR)/$(EXEC)
 
+# Generate compilation database
+.PHONY: bear
+bear:
+	bear -- $(MAKE) -B release
+
 # Clean
 clean:
 	rm -rf $(BUILD_DIR) $(EXEC)
