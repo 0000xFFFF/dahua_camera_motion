@@ -1,3 +1,4 @@
+.DEFAULT_GOAL := all
 
 CXX = clang++
 ARGS =
@@ -25,14 +26,14 @@ BINDIR = $(PREFIX)/bin
 
 .PHONY: all build debug debug_fps bench_cpu release music install uninstall clean
 
+all: build
+
+build: release
+
 # Build directories
 $(BUILD_DIR)/debug $(BUILD_DIR)/debug_fps \
 $(BUILD_DIR)/bench_cpu $(BUILD_DIR)/release:
 	mkdir -p $@
-
-all: build
-
-build: release
 
 # Debug
 debug: $(BUILD_DIR)/debug/$(EXEC)
@@ -86,6 +87,5 @@ clean:
 	rm -rf $(BUILD_DIR) $(EXEC)
 
 # Include generated header dependencies
--include $(wildcard $(BUILD_DIR)/**/*.d)
 -include $(shell find $(BUILD_DIR) -name '*.d' 2>/dev/null)
 
