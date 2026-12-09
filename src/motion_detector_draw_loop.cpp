@@ -16,8 +16,8 @@ void on_mouse(int event, int x, int y, int flags, void* userdata)
 
 void MotionDetector::draw_loop()
 {
-    cv::namedWindow(DEFAULT_WINDOW_NAME);
-    // cv::namedWindow(DEFAULT_WINDOW_NAME, cv::WINDOW_AUTOSIZE);
+    cv::namedWindow(DEFAULT_WINDOW_NAME, cv::WINDOW_NORMAL);
+    cv::resizeWindow(DEFAULT_WINDOW_NAME, m_display_width, m_display_height);
     cv::setMouseCallback(DEFAULT_WINDOW_NAME, on_mouse, this);
 
     if (m_fullscreen) {
