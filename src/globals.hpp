@@ -1,6 +1,6 @@
 #pragma once
 
-#define VERSION "3.0.0"
+#define VERSION "1.0.0"
 
 //
 // ==[ static useful stuff
